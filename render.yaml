@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: fake-review-detector
+    runtime: python
+    buildCommand: "chmod +x build.sh && ./build.sh"
+    startCommand: "gunicorn app:app --bind 0.0.0.0:$PORT"
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.6"
+      - key: NLTK_DATA
+        value: "/opt/render/nltk_data"

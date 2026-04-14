@@ -2,14 +2,17 @@
 Text Preprocessing & Feature Extraction Module
 Handles cleaning, tokenization, stopword removal, lemmatization, and TF-IDF vectorization.
 """
-
+import os
 import re
 import string
 
 import nltk
-from nltk.corpus import stopwords
-from nltk.stem import WordNetLemmatizer
 from sklearn.feature_extraction.text import TfidfVectorizer
+
+# Add custom NLTK data paths (for Render deployment)
+_nltk_data_dir = os.environ.get("NLTK_DATA", "/opt/render/nltk_data")
+if _nltk_data_dir not in nltk.data.path:
+    nltk.data.path.append(_nltk_data_dir)
 
 # Ensure required NLTK data is available
 for resource in ["stopwords", "wordnet"]:
@@ -17,6 +20,9 @@ for resource in ["stopwords", "wordnet"]:
         nltk.data.find(f"corpora/{resource}")
     except LookupError:
         nltk.download(resource, quiet=True)
+
+from nltk.corpus import stopwords
+from nltk.stem import WordNetLemmatizer
 
 
 class TextPreprocessor:
